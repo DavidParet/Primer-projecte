@@ -42,6 +42,17 @@ test('retains the stated holiday type and a resumption with an explicit weekday'
   assert.equal(result.recordatoris[0].data, '2026-11-16');
 });
 
+test('recovers the undated notice when the model omits it, without suppressing a book return', () => {
+  const result = analyze('Demà no hi ha classe; la setmana que ve tornem a classe. Retorn de llibres el 16/11.', {
+    esdeveniments: [{ title: 'Retorn de llibres', data: '2026-11-16' }]
+  });
+  assert.equal(result.mainEvent.title, 'Retorn de llibres');
+  assert.equal(result.mainEvent.data, '2026-11-16');
+  assert.deepEqual(result.recordatoris, [
+    { text: 'La setmana que ve tornem a classe.', data: null, tipus: 'informatiu' }
+  ]);
+});
+
 test('recovers the late-arrival instruction without borrowing the pickup date', () => {
   const result = analyze("El 30/11 recollida de comandes per la porta de sempre; si s'arriba tard cal avisar.", {
     mainEvent: { title: 'Recollida de comandes', data: '2026-11-30' },
