@@ -51,6 +51,7 @@ FIDELITAT:
 
 REGLES DE CASOS DIFÍCILS (generals; cap data concreta, sempre es calcula des del context temporal):
 - Separa el fet d'avui de la recuperació futura. «Avui no hi ha X; la recuperem dijous que ve» són DOS fets: suspensió amb la data d'avui i recuperació a la data calculada des d'avui. Mai no resolguis «dijous que ve» a un mes o any passat.
+- Si només s'anuncia que l'horari habitual torna la setmana següent, conserva-ho a recordatoris amb data=null. La setmana sencera no concreta un dia. Si el missatge diu que és festa, no hi afegeixis «local» o cap altre tipus de festiu que no hi consti.
 - «Demà no hi ha classe; dilluns tornem» són dues referències relatives independents (demà i el proper dilluns). «Demà assaig; aviseu avui si no veniu»: assaig demà i comunicació avui.
 - Dia de la setmana + número sense mes («diumenge 13», «dimecres 25»): tria el mes més proper en què aquest número cau en aquest dia de la setmana, mirant endavant des de la data de referència. Si no n'hi ha cap en els propers tres mesos, data null i avisDates. Mai inventis anys passats.
 - «Passem de dimarts a dimecres»: el dia NOU és el segon (dimecres); conserva l'hora indicada. Si diu «la setmana vinent», comença a la setmana següent a la de referència.
